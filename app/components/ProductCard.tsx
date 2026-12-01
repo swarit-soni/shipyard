@@ -1,17 +1,31 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Product } from "../data/products";
 
 type ProductCardProps = {
   product: Product;
+  priority?: boolean;
 };
 
-export default function ProductCard({ product }: ProductCardProps) {
+export default function ProductCard({
+  product,
+  priority = false,
+}: ProductCardProps) {
   return (
     <Link
       href={`/products/${product.id}`}
       className="group flex flex-col justify-between rounded-2xl border border-black/10 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-black/25 hover:shadow-md dark:border-white/10 dark:bg-zinc-900 dark:hover:border-white/25"
     >
       <div>
+        <Image
+          src={product.image}
+          alt={product.name}
+          width={product.imageWidth}
+          height={product.imageHeight}
+          loading={priority ? "eager" : "lazy"}
+          className="mb-5 aspect-square w-full rounded-xl object-cover"
+        />
+
         <div className="mb-3 flex items-center justify-between gap-2">
           <span className="text-xs font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
             {product.category}

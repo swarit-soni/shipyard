@@ -1,6 +1,35 @@
+import Image from "next/image";
 import Link from "next/link";
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import ReviewsLoader from "../../components/ReviewsLoader";
 import { notFound } from "next/navigation";
 import { getProduct, products } from "../../data/products";
+
+type ProductDetailPageProps = {
+  params: Promise<{ id: string }>;
+};
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const product = getProduct(id);
+
+  if (!product) {
+    return {
+      title: "Product not found | ShipYard",
+      description: "This product could not be found in the ShipYard catalog.",
+    };
+  }
+
+  return {
+    title: `${product.name} | ShipYard`,
+    description: product.description,
+  };
+}
 
 export function generateStaticParams() {
   return products.map((product) => ({
@@ -8,11 +37,28 @@ export function generateStaticParams() {
   }));
 }
 
-export default async function ProductDetailPage({
+export default function ProductDetailPage({
   params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
+}: ProductDetailPageProps) {
+  return (
+    <Suspense
+      fallback={
+        <main
+          aria-busy="true"
+          className="mx-auto w-full max-w-4xl flex-1 px-6 py-12"
+        >
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">
+            Loading product...
+          </p>
+        </main>
+      }
+    >
+      <ProductDetails params={params} />
+    </Suspense>
+  );
+}
+
+async function ProductDetails({ params }: ProductDetailPageProps) {
   const { id } = await params;
   const product = getProduct(id);
 
@@ -30,6 +76,15 @@ export default async function ProductDetailPage({
       </Link>
 
       <article className="mt-8 rounded-2xl border border-black/10 bg-white p-8 shadow-sm dark:border-white/10 dark:bg-zinc-900">
+        <Image
+          src={product.image}
+          alt={product.name}
+          width={product.imageWidth}
+          height={product.imageHeight}
+          loading="eager"
+          className="mb-8 aspect-square w-full rounded-xl object-cover sm:aspect-[2/1]"
+        />
+
         <div className="flex flex-wrap items-center justify-between gap-3">
           <span className="text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
             {product.category}
@@ -78,6 +133,8 @@ export default async function ProductDetailPage({
           </ul>
         </section>
       </article>
+
+      <ReviewsLoader productName={product.name} />
     </main>
   );
 }

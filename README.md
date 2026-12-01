@@ -20,6 +20,12 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Product image credits
+
+- [Leather work gloves composite P1010224 copy.jpg](https://commons.wikimedia.org/wiki/File:Leather_work_gloves_composite_P1010224_copy.jpg) by el cajon yacht club, licensed under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
+- [Enbrighten LED Camping Lantern.jpg](https://commons.wikimedia.org/wiki/File:Enbrighten_LED_Camping_Lantern.jpg) by TaurusEmerald, licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- [Knit cap.jpg](https://commons.wikimedia.org/wiki/File:Knit_cap.jpg) is dedicated to the public domain under [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
