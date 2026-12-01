@@ -1,5 +1,12 @@
+import type { Metadata } from "next";
 import ProductCard from "./components/ProductCard";
 import { products } from "./data/products";
+
+export const metadata: Metadata = {
+  title: "Coastal & Everyday Gear | ShipYard",
+  description:
+    "Shop durable ShipYard essentials for wet docks, city commutes, and everything in between.",
+};
 
 export default function HomePage() {
   return (
@@ -21,8 +28,12 @@ export default function HomePage() {
         aria-label="Product catalog"
         className="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-6"
       >
-        {products.map((product) => (
-          <ProductCard key={product.id} product={product} />
+        {products.map((product, index) => (
+          <ProductCard
+            key={product.id}
+            product={product}
+            priority={index === 0}
+          />
         ))}
       </section>
     </main>
