@@ -8,10 +8,10 @@ A static product catalog for coastal and everyday gear, built with Next.js.
 
 ## Lighthouse performance
 
-**97/100** on Lighthouse Performance (Mobile), measured on the live site on
+**99/100** on Lighthouse Performance (Mobile), measured on the live site on
 December 2, 2026.
 
-![Lighthouse Mobile report showing a Performance score of 97](artifacts/lighthouse-mobile.png)
+![Lighthouse Mobile report showing a Performance score of 99](artifacts/lighthouse-mobile.png)
 
 ## Run locally
 
